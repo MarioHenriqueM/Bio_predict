@@ -1,0 +1,11 @@
+{
+  "project": "BioPredict AI",
+  "current_position": {
+    "phase": null,
+    "task": null,
+    "note": "PAUL recém-inicializado. Fase do próximo ciclo ainda não escolhida — depende de revisão humana de PROJECT/ROADMAP/config e da decisão de tom (educacional vs científico)."
+  },
+  "loop_position": null,
+  "last_updated": "2026-05-20",
+  "notes": "PAUL inicializado por Claude com base em inferência do código existente. Revisar todos os arquivos em phases/ antes de iniciar primeiro ciclo PLAN/APPLY/UNIFY."
+}

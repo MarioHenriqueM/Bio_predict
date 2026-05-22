@@ -1,0 +1,12 @@
+[
+    {
+        "name": "Escherichia coli",
+        "gram": "Gram-Negativa",
+        "shape": "Bacilo",
+        "avg_temperature": 37.0,
+        "ph_optimal": 7.0,
+        "gc_content": 50.8,
+        "is_pathogenic": true,
+        "antibiotic_resistance": ["Ampicilina"]
+    }
+]

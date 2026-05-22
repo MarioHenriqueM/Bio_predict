@@ -1,0 +1,23 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Segredos
+.env
+
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# Artefatos de modelo (binários derivados; reproduzíveis pelo código de treino)
+*.pkl
+models/
+
+# Dados volumosos baixados (Fases 3-4)
+data/genomes/
+
+# Logs de runtime
+logs/

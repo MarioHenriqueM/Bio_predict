@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(C:/Developer/bio_predict_app/.venv/Scripts/python.exe *)",
+      "PowerShell(New-Item *)",
+      "Bash(PYTHONIOENCODING=utf-8 python -)"
+    ]
+  }
+}

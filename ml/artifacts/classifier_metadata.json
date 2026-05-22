@@ -1,0 +1,55 @@
+{
+  "features": [
+    "avg_temperature",
+    "ph_optimal",
+    "gc_content"
+  ],
+  "random_state": 42,
+  "cv_folds": 5,
+  "gram": {
+    "model": "gb",
+    "classes": [
+      "Gram-Negativa",
+      "Gram-Positiva"
+    ],
+    "cv_f1_macro": {
+      "logreg": {
+        "cv_f1_macro_mean": 0.783806834792235,
+        "cv_f1_macro_std": 0.010189513667087082
+      },
+      "rf": {
+        "cv_f1_macro_mean": 0.7946511230788873,
+        "cv_f1_macro_std": 0.011100775305355293
+      },
+      "gb": {
+        "cv_f1_macro_mean": 0.7956703531894627,
+        "cv_f1_macro_std": 0.006618467350570595
+      }
+    },
+    "holdout_f1_macro": 0.7949407378732454
+  },
+  "shape": {
+    "model": "logreg",
+    "classes": [
+      "Bacilo",
+      "Coco",
+      "Espirilo"
+    ],
+    "cv_f1_macro": {
+      "logreg": {
+        "cv_f1_macro_mean": 0.7688579479383627,
+        "cv_f1_macro_std": 0.005350621304200636
+      },
+      "rf": {
+        "cv_f1_macro_mean": 0.7498889073014052,
+        "cv_f1_macro_std": 0.024723913831423024
+      },
+      "gb": {
+        "cv_f1_macro_mean": 0.7602632027302142,
+        "cv_f1_macro_std": 0.010985705806911534
+      }
+    },
+    "holdout_f1_macro": 0.7648715787271532
+  },
+  "caveat": "Dataset gerado por data/mp.py com arquetipos deterministicos; F1 alto reflete circularidade do gerador, nao generalizacao biologica."
+}
