@@ -14,7 +14,7 @@ __pycache__/
 
 # Artefatos de modelo (binários derivados; reproduzíveis pelo código de treino)
 *.pkl
-models/
+/models/
 
 # Dados volumosos baixados (Fases 3-4)
 data/genomes/
