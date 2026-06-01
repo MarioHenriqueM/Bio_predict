@@ -1,4 +1,4 @@
-# 🧬 BioPredict AI
+# BioPredict AI
 
 > Pipeline **genômico** de predição de resistência antimicrobiana a partir de
 > FASTA, com triagem complementar por **coloração de Gram**. Sempre mostra a
@@ -9,7 +9,7 @@
 ![tests](https://img.shields.io/badge/tests-171%20passing-brightgreen)
 ![status](https://img.shields.io/badge/status-prot%C3%B3tipo%20acad%C3%AAmico-orange)
 
-> ⚠️ **Aviso:** protótipo **acadêmico** de apoio *in silico*, **não validado
+>  **Aviso:** protótipo **acadêmico** de apoio *in silico*, **não validado
 > clinicamente** e **não é dispositivo médico** (ANVISA RDC 657/2022; FDA CDS).
 > Não substitui cultura + antibiograma. Ver [Limitações](#-limitações-honestas).
 
@@ -31,7 +31,7 @@
 
 ---
 
-## 🔬 O que é
+##  O que é
 
 A partir do **genoma** de uma bactéria (ou de uma **observação de Gram**), o
 BioPredict AI prediz:
@@ -43,7 +43,7 @@ BioPredict AI prediz:
 sempre acompanhado da **evidência** (genes, mutações, k-mers) que embasa cada
 decisão.
 
-## 🎯 O problema que resolve
+##  O problema que resolve
 
 Determinar a quais antibióticos uma bactéria é resistente por **antibiograma de
 bancada** (padrão-ouro) é **lento (24–72 h) e custoso**. Em paralelo,
@@ -51,7 +51,7 @@ sequenciar genomas ficou barato. Como boa parte da resistência vem de **genes
 adquiridos** e **mutações pontuais** legíveis no DNA, dá para *prever* o perfil
 direto do genoma — um apoio rápido à decisão, **antes** do resultado de bancada.
 
-## ♻️ A reformulação (por que o projeto mudou)
+##  A reformulação (por que o projeto mudou)
 
 A primeira versão classificava resistência a partir de atributos **tabulares
 sintéticos** (temperatura, pH, %GC) — uma construção **circular e
@@ -90,7 +90,7 @@ Genoma + Gram juntos ─► modo HÍBRIDO: cross-check de coerência (só Gram/m
 resultado** — devolve vazio/`UNKNOWN` e acumula um **aviso**. É o contraponto
 deliberado ao *fallback* silencioso do preditor legado.
 
-## 📋 Escopo (fechado)
+##  Escopo (fechado)
 
 - **6 espécies:** *Escherichia coli, Klebsiella pneumoniae, Staphylococcus
   aureus, Pseudomonas aeruginosa, Acinetobacter baumannii, Salmonella enterica*.
@@ -100,7 +100,7 @@ deliberado ao *fallback* silencioso do preditor legado.
 - **8 famílias de genes AMR:** `blaTEM, blaCTX-M, blaKPC, blaNDM, aac6, qnrS,
   sul1, tetA` + mutações em `gyrA`/`parC`.
 
-## 📦 Instalação
+##  Instalação
 
 Requer **Python 3.12+**. O **BLAST+** é o único componente externo e é
 **opcional** (sem ele, o Estágio 3 roda só por k-mer, com aviso honesto).
@@ -119,7 +119,7 @@ pip install -r requirements.txt
 - **Docker (recomendado — já traz Python, deps, BLAST+ e dados):** ver
   [`docs/DOCKER.md`](docs/DOCKER.md).
 
-## 🚀 Uso
+##  Uso
 
 ```bash
 # Genômico (FASTA) — caminho principal
@@ -143,7 +143,7 @@ docker compose up -d
 
 Há FASTAs de exemplo em [`data/samples/`](data/samples/).
 
-## 🗂️ Estrutura do projeto
+##  Estrutura do projeto
 
 ```
 biopredict/                # pacote da aplicação
@@ -163,7 +163,7 @@ models/                    # metadados do modelo treinado (species_metadata.json
 tests/                     # unit/ + integration/ (171 casos)
 ```
 
-## ✅ Testes e qualidade
+##  Testes e qualidade
 
 ```bash
 pytest                     # 171 casos (unitários + integração)
@@ -178,7 +178,7 @@ ruff check . && ruff format --check .
   [`requirements.lock`](requirements.lock)).
 - **Stack:** Python 3.12, scikit-learn, Biopython, BLAST+, FastAPI, Streamlit.
 
-## 📚 Documentação
+##  Documentação
 
 - [`explica.md`](explica.md) — visão geral didática do sistema.
 - [`docs/METHOD.md`](docs/METHOD.md) — método e decisões técnicas.
@@ -188,7 +188,7 @@ ruff check . && ruff format --check .
   comparação de algoritmos, métricas).
 - [`docs/artigo/artigo.pdf`](docs/artigo/artigo.pdf) — artigo do projeto.
 
-## ⚖️ Limitações honestas
+##  Limitações honestas
 
 - **Não identifica espécie por imagem** no grupo Gram-negativo (limite
   biológico — são idênticos no Gram) e **não prediz resistência por imagem**.
