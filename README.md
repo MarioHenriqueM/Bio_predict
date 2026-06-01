@@ -60,7 +60,7 @@ A versão atual lê o **sinal causal real** no próprio genoma. Essa lição —
 inferir um desfecho a partir de um proxy que não o contém* — guia todas as
 decisões do sistema.
 
-## ⚙️ Como funciona
+##  Como funciona
 
 ```
                        ┌── Modalidade A: GENOMA (autoritativa) ──┐
