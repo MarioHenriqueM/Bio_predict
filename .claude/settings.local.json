@@ -3,7 +3,21 @@
     "allow": [
       "Bash(C:/Developer/bio_predict_app/.venv/Scripts/python.exe *)",
       "PowerShell(New-Item *)",
-      "Bash(PYTHONIOENCODING=utf-8 python -)"
+      "Bash(PYTHONIOENCODING=utf-8 python -)",
+      "PowerShell(Write-Output \"=== models/ ===\"; if \\(Test-Path models\\) { Get-ChildItem -Recurse models -File | ForEach-Object { \"{0,10:N0}  {1}\" -f $_.Length, $_.FullName.Replace\\(\\(Get-Location\\).Path,''\\) } } else { \"models/ NAO existe\" }; Write-Output \"\"; Write-Output \"=== amr_sequences.fasta ===\"; if \\(Test-Path data\\\\reference\\\\amr_sequences.fasta\\) { \"existe \\({0:N0} bytes\\)\" -f \\(Get-Item data\\\\reference\\\\amr_sequences.fasta\\).Length } else { \"NAO existe\" }; Write-Output \"\"; Write-Output \"=== train/download scripts ===\"; Get-ChildItem biopredict\\\\stage1_species\\\\train.py,biopredict\\\\stage1_species\\\\download.py,biopredict\\\\stage3_resistance\\\\download.py -ErrorAction SilentlyContinue | ForEach-Object { $_.Name })",
+      "PowerShell(& \"C:\\\\Developer\\\\bio_predict_app\\\\.venv\\\\Scripts\\\\python.exe\" -m pytest -q --no-header 2>&1 | Select-Object -Last 25)",
+      "Bash(.venv/Scripts/python.exe -m pytest --tb=no -q)",
+      "Bash(.venv/Scripts/python.exe -m pytest -q --co)",
+      "PowerShell(docker compose version *)",
+      "PowerShell(docker image inspect *)",
+      "Bash(pandoc --version)",
+      "Bash(pdflatex --version)",
+      "Bash(xelatex --version)",
+      "Bash(wkhtmltopdf --version)",
+      "Bash(where.exe pandoc *)",
+      "Bash(where.exe pdflatex *)",
+      "Bash(python -c \"import importlib.util as u; mods=['reportlab','weasyprint','fpdf','matplotlib','markdown','jinja2','xhtml2pdf']; [print\\(m, 'OK' if u.find_spec\\(m\\) else 'MISSING'\\) for m in mods]\")",
+      "Bash(.venv/Scripts/python.exe *)"
     ]
   }
 }

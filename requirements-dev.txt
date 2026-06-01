@@ -1,0 +1,17 @@
+# BioPredict AI — dependências de DESENVOLVIMENTO e TESTE.
+# Para runtime puro (imagem Docker, deploy), use só `requirements.txt`.
+#
+# Uso local:
+#   .venv/Scripts/python.exe -m pip install -r requirements.txt -r requirements-dev.txt
+#
+# No container Docker (testes opcionais):
+#   docker run --rm -v "$PWD/tests:/app/tests" biopredict:0.2.0 \
+#       -m pip install pytest httpx ruff && pytest -q
+# (mas o caminho recomendado é rodar `pytest` no host, não no container)
+
+# Testes
+pytest>=9.0.3
+httpx>=0.28.1   # FastAPI TestClient
+
+# Lint e format
+ruff>=0.13.0

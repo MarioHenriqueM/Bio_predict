@@ -1,0 +1,64 @@
+# Regras do Estágio 0 — triagem por imagem/observação de coloração de Gram.
+#
+# A leitura do Gram é INFORMADA pelo usuário (não há visão computacional). A
+# regra mapeia (reação de Gram, morfologia) para um DIFERENCIAL de patógenos
+# do escopo e uma orientação empírica EDUCACIONAL por classe/espectro.
+#
+# Limites honestos (ver docs/LIMITATIONS.md):
+#  - No grupo Gram-negativo as espécies são INDISTINGUÍVEIS por Gram — o
+#    diferencial lista sempre as 5 espécies GN do escopo, nunca uma só.
+#  - O arranjo (cacho/cadeia/diplo) NÃO refina espécie dentro do grupo GN.
+#  - A triagem NUNCA infere resistência/suscetibilidade — isso é do genoma.
+#
+# Fontes citáveis e ABERTAS (nunca Sanford, que é proprietário): diretrizes
+# públicas da IDSA e a classificação WHO AWaRe (2023).
+
+buckets:
+  - id: gpc_cacho
+    match:
+      gram: "Gram-positiva"
+      morphology: ["Coco"]
+    compatible_species:
+      - "Staphylococcus aureus"
+    empirical:
+      spectrum_class: "Cobertura empírica para cocos Gram-positivos (estafilococos)"
+      rationale: >
+        Cocos Gram-positivos (tipicamente em cacho) sugerem estafilococos. A
+        decisão empírica depende da prevalência LOCAL de MRSA — a cobertura
+        anti-MRSA é ponderada conforme a epidemiologia institucional. Neste
+        protótipo a única espécie Gram-positiva é S. aureus; estafilococos
+        coagulase-negativos têm a MESMA aparência e não são distinguíveis aqui.
+      source_citation: "IDSA (diretrizes de S. aureus/MRSA); WHO AWaRe 2023."
+
+  - id: gn_bastonete
+    match:
+      gram: "Gram-negativa"
+      morphology: ["Bacilo", "Cocobacilo"]
+    compatible_species:
+      - "Escherichia coli"
+      - "Klebsiella pneumoniae"
+      - "Pseudomonas aeruginosa"
+      - "Salmonella enterica"
+      - "Acinetobacter baumannii"
+    empirical:
+      spectrum_class: >-
+        Cobertura empírica para bacilos Gram-negativos (enterobactérias e
+        não-fermentadores)
+      rationale: >
+        Bacilo/cocobacilo Gram-negativo é compatível com várias espécies
+        INDISTINGUÍVEIS por Gram. O espectro empírico depende do sítio, da
+        gravidade e da epidemiologia/antibiograma LOCAL (incluindo o risco de
+        Pseudomonas, ESBL e carbapenemase). O Gram não nomeia a espécie nem
+        prediz resistência.
+      source_citation: "IDSA (Gram-negative resistant infections guidance); WHO AWaRe 2023."
+
+# Insumos clínicos que esta triagem NÃO considera — anexados a toda orientação
+# para deixar explícito que é educacional/ilustrativa, não prescrição.
+not_considered:
+  - "sítio/foco da infecção"
+  - "gravidade clínica (ex.: sepse)"
+  - "alergias do paciente"
+  - "função renal/hepática"
+  - "gestação"
+  - "antibiograma cumulativo / epidemiologia local"
+  - "uso prévio de antimicrobianos"

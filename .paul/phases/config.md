@@ -1,111 +1,108 @@
 # config.md — Decisões arquiteturais
 
-Cada decisão tem estado (✅ decidido / ❌ pendente) e justificativa.
-Decisões pendentes podem bloquear progresso de fases que dependem
-delas — resolver antes de avançar.
+Reformulação genômica de 2026-05-22. Cada decisão tem estado
+(✅ decidido / ❌ pendente) e justificativa.
 
 ---
 
+## ✅ Abordagem — pipeline genômico a partir de FASTA
+
+Entrada = genoma FASTA. Caminho escolhido pelo usuário priorizando
+**confiabilidade**: o genoma carrega o sinal causal da resistência (genes
+AMR). A abordagem tabular anterior (temp/pH/GC) foi descartada — dataset
+sintético circular, cientificamente inválida.
+
 ## ✅ Linguagem e versão
 
-- **Python 3** (versão exata não fixada em `requirements.txt`).
-- **Justificativa:** ecossistema de ML/bioinformática maduro, biopython
-  como peça central.
-- ❌ **Pendente:** fixar versão mínima exata (3.10? 3.11?) e adicionar
-  ao `requirements.txt` / `pyproject.toml`.
+Python 3.12 (testado em 3.12.10). Versões mínimas em `requirements.txt`;
+pytest configurado em `pyproject.toml`.
 
-## ✅ Framework de ML
+## ✅ Estágio 1 — identificação de espécie
 
-- **scikit-learn** com `RandomForestClassifier`.
-- **Justificativa:** dataset tabular pequeno, features categóricas +
-  numéricas, interpretabilidade boa, treino rápido. Random Forest é
-  baseline razoável e funciona bem com SHAP TreeExplainer.
-- **Alternativas consideradas:** XGBoost, LightGBM — adiados porque
-  ganho marginal não justifica complexidade neste estágio.
+k-mers canônicos, k=6 (`KMER_SIZE_SPECIES`). Vetor de frequência relativa;
+canonicalização por reverso-complemento obrigatória. Conjunto fechado de 6
+espécies + rejeição por limiar.
 
-## ✅ Explicabilidade
+**Treinado na Fase 3:** 90 genomas RefSeq (15/espécie). LogReg venceu o
+RandomForest por CV (ambos ~1.0). Acurácia 100% em hold-out de 18 genomas;
+limiar de rejeição calibrado em **0.97** (vive no metadata do modelo;
+`SPECIES_CONFIDENCE_THRESHOLD = 0.70` é o fallback). Ressalva honesta: o
+hold-out tem só 18 genomas e os 15/espécie foram os top-RefSeq, não curados
+para diversidade — 100% é otimista.
 
-- **SHAP** (Shapley values) — `TreeExplainer` específico pra modelos
-  baseados em árvore.
-- **Justificativa:** explicações locais por instância, com base teórica
-  sólida (teoria dos jogos). Combina bem com Random Forest.
-- ⚠️ **Implementação incompleta:** `self.explainer` não é instanciado
-  no `__init__` do `ResistancePredictor` — bug ativo da Fase 3.
+**Salvaguarda (Fase 4):** genomas menores que `min_genome_length` (500 kb)
+são reportados como não identificados sem rodar o modelo — o LogReg é
+super-confiante para input fora da distribuição (risco R6); a salvaguarda
+evita falso positivo em sequências curtas demais para serem um genoma.
 
-## ✅ Persistência do modelo
+## ✅ Estágio 2 — morfologia e Gram
 
-- **joblib** com arquivos `.pkl` em `ml/artifacts/` (ou direto em `ml/`).
-- **Justificativa:** padrão sklearn, simples, sem dependência externa.
-- ❌ **Pendente:** decidir versionamento de modelos (vai sobrescrever?
-  vai manter histórico? schema de nome `resistance_model_v2.pkl`?).
+Lookup determinístico (`species_traits.yaml`), sem ML. Funcional desde a
+Fundação.
 
-## ✅ Modelo de domínio
+## ✅ Estágio 3 — detecção AMR e predição de resistência
 
-- **dataclasses** com validação em `__post_init__`.
-- **Justificativa:** simples, tipado, validação centralizada.
-  Funciona bem com FastAPI/Pydantic depois (conversível).
-- **Constantes** em `config/constants.py` (`BioConstants`) — separa
-  números mágicos do código de domínio.
+**3a — detecção:** genes AMR adquiridos por k-mer containment (k=15,
+`KMER_SIZE_AMR`; limiar `AMR_CONTAINMENT_THRESHOLD = 0.80`), sem dependência
+de BLAST. Banco de referência: 182 sequências do NCBI AMRFinderPlus, cobrindo
+as 8 famílias de `amr_genes.yaml`.
 
-## ✅ Interfaces
+**3b — predição (decisão da Fase 4): regra de conhecimento, não ML.** Um gene
+detectado que afeta o antibiótico → Resistente; nenhum → Sensível. A relação
+gene→antibiótico vem de `amr_genes.yaml`. Razão: é o que as ferramentas de
+produção (ResFinder, AMRFinderPlus) fazem — transparente e confiável; um ML
+treinado em "presença de gene" tenderia a só re-aprender a regra
+(circularidade), repetindo o erro da abordagem tabular descartada. Isto
+reverte a decisão inicial de "classificador binário por antibiótico".
 
-- **CLI** (`src/main.py`) — análise em lote.
-- **Streamlit** (`src/app.py`) — UI interativa pra entrada manual.
-- **FastAPI** (`src/api/routes.py`) — planejado, ainda vazio.
-- **Justificativa:** três audiências diferentes (script automatizado,
-  exploração interativa, integração programática).
+## ✅ Resistência — painel multi-antibiótico
 
-## ❌ Dataset — proveniência e licença
+Saída = lista nomeada R/S por antibiótico, cada veredito com a evidência (os
+genes que o sustentam) exposta.
 
-- **Pendente:** documentar de onde vem `data/training_data.csv`.
-  - É sintético gerado por script? (procurar gerador)
-  - Veio de paper? (citar)
-  - Foi montado à mão? (anotar critérios)
-- **Por quê é importante:** sem isso não dá pra fazer claim científico,
-  e qualquer publicação ou uso externo trava.
+## ✅ Usuário-alvo e tom
 
-## ❌ Threshold de acurácia pra "pronto"
+Ferramenta de apoio para **biólogos** (pesquisa/laboratório), não decisão
+clínica nem público leigo. Saída transparente — cada veredito com a evidência.
+Disclaimer: apoio in silico, não substitui antibiograma.
 
-- **Pendente:** definir critério numérico.
-- Sugestão default conservadora: ≥ 80% acurácia + F1 ≥ 0.75 em hold-out.
-  Ajustar conforme balanceamento de classes.
+## ✅ Fontes de dados
 
-## ❌ Validação científica vs uso educacional
+Bases públicas abertas: NCBI RefSeq (genomas, estágio 1) e NCBI AMRFinderPlus
+(sequências de genes AMR, estágio 3). O BV-BRC (genótipo-fenótipo) não foi
+usado — o estágio 3b é por regra, não ML.
 
-- **Pendente:** decidir o "tom" do projeto.
-- Se uso educacional/demo: dispensa validação clínica, mas precisa
-  disclaimer pesado em todas as interfaces.
-- Se claim científico: precisa dataset real, métricas robustas, peer
-  review do método, comparação com baselines da literatura.
-- Decisão afeta Fases 4, 5 e 6.
+## ✅ Stack
 
-## ❌ API REST — design
+biopython, scikit-learn, joblib, pyyaml, requests, FastAPI, Streamlit,
+python-multipart. **SHAP removido.** pytest + httpx para teste.
 
-- **Pendente:** definir endpoints e schemas Pydantic.
-- Sugestão: `POST /predict` recebe Bacteria, devolve `{prob, top_factors,
-  classical_analyses}`.
-- Decidir: auth? rate limit? versionamento (`/v1/predict`)?
+## ✅ Persistência de modelo
 
-## ❌ Deploy target
+joblib `.pkl` em `models/` (gitignored). Estágio 1: `species_classifier.pkl`
++ `species_metadata.json`. O estágio 3 não tem modelo (é regra).
 
-- **Pendente:** Streamlit Cloud, container próprio, HuggingFace Spaces,
-  ou só local?
-- Afeta complexidade do CI/CD, custos, e se precisa ou não de Docker.
+## ✅ Versionamento
 
-## ❌ Banco de bactérias (`bacteria_db.json`)
+Git apenas como rede de segurança (snapshot pré-reformulação em `master`;
+trabalho na branch `reformulacao-genomica`). **Não se fazem commits de
+trabalho** (decisão do usuário) — o estado é rastreado pelos arquivos PAUL.
 
-- **Pendente:** schema, validação, e se é statically loaded ou vai
-  vir de fonte externa.
-- Hoje é arquivo plano, carregado de `cwd` (frágil — `main.py:11`).
-- Corrigir caminho usando `pathlib` + path absoluto baseado no arquivo.
+## ❌ Pendentes
 
-## Convenções de código
+- Curadoria de diversidade dos genomas do estágio 1 — mais genomas e cepas
+  comprovadamente diversas reduziriam o otimismo do 100% (Fase 8+).
 
-- ✅ **Logs:** `print()` é tolerado por enquanto (debug/educacional).
-  Migrar pra logging estruturado se for deploy.
-- ✅ **Type hints:** parcialmente usados (em dataclasses sim, em
-  services nem sempre). Padronizar conforme refactor.
-- ❌ **Testes:** `pytest` ainda não estabelecido como standard —
-  decidir e configurar antes da Fase 4.
-- ❌ **Lint/format:** sem black/ruff configurado — decidir se entra
-  ou não.
+## ✅ Resolvidos na Fase 5
+
+- Proveniência das fontes documentada em `docs/SOURCES.md`; limitações por
+  estágio em `docs/LIMITATIONS.md`; método técnico em `docs/METHOD.md`.
+
+## ✅ Resolvidos no refinamento pós-Fase 7
+
+- **Lint/format** — `ruff` (substitui black + flake8 + isort + pyupgrade)
+  adicionado em `pyproject.toml` com config conservadora (E, W, F, I, UP, B);
+  18 issues corrigidos (15 auto, 3 manuais: B017 em `test_config` →
+  `FrozenInstanceError` explícito; B904 em `api.py` → `raise ... from exc`;
+  B905 em `mutation_detector` → `zip(..., strict=True)`); 26 arquivos
+  reformatados cosmeticamente. `ruff check` clean, 140 testes verdes.

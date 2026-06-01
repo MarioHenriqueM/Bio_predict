@@ -1,0 +1,29 @@
+# Tabela de referência do Estágio 2 — morfologia e Gram por espécie.
+#
+# Lookup determinístico: uma vez identificada a espécie (Estágio 1), a
+# morfologia e a coloração de Gram são propriedades conhecidas e estáveis
+# da espécie — não se prediz, consulta-se.
+#
+# Fonte: Bergey's Manual of Systematics of Archaea and Bacteria.
+# Os valores de 'morphology' e 'gram' devem casar exatamente com os enums
+# Morphology e GramStain em biopredict/domain/models.py.
+
+species:
+  "Escherichia coli":
+    morphology: "Bacilo"
+    gram: "Gram-negativa"
+  "Klebsiella pneumoniae":
+    morphology: "Bacilo"
+    gram: "Gram-negativa"
+  "Staphylococcus aureus":
+    morphology: "Coco"
+    gram: "Gram-positiva"
+  "Pseudomonas aeruginosa":
+    morphology: "Bacilo"
+    gram: "Gram-negativa"
+  "Acinetobacter baumannii":
+    morphology: "Cocobacilo"   # classicamente cocobacilo — valor tecnicamente correto
+    gram: "Gram-negativa"
+  "Salmonella enterica":
+    morphology: "Bacilo"
+    gram: "Gram-negativa"

@@ -1,0 +1,32 @@
+# Mapa de gene AMR adquirido -> antibióticos afetados, para o Estágio 3.
+#
+# Apenas genes ADQUIRIDOS (transferíveis horizontalmente). As sequências
+# nucleotídicas de referência (amr_sequences.fasta) entram na Fase 4, a
+# partir do CARD / NCBI. Os nomes de antibiótico devem casar com
+# antibiotics.yaml.
+
+genes:
+  "blaTEM":
+    affects: ["Ampicilina", "Amoxicilina-clavulanato"]
+    mechanism: "Beta-lactamase de espectro estreito"
+  "blaCTX-M":
+    affects: ["Ceftriaxona", "Ampicilina"]
+    mechanism: "Beta-lactamase de espectro estendido (ESBL)"
+  "blaKPC":
+    affects: ["Meropenem", "Ceftriaxona"]
+    mechanism: "Carbapenemase de classe A"
+  "blaNDM":
+    affects: ["Meropenem", "Ceftriaxona"]
+    mechanism: "Metalo-beta-lactamase"
+  "aac6":
+    affects: ["Gentamicina"]
+    mechanism: "Aminoglicosídeo acetiltransferase"
+  "qnrS":
+    affects: ["Ciprofloxacino"]
+    mechanism: "Proteção da DNA girase (resistência adquirida a quinolona)"
+  "sul1":
+    affects: ["Sulfametoxazol-trimetoprim"]
+    mechanism: "Di-hidropteroato sintase resistente"
+  "tetA":
+    affects: ["Tetraciclina"]
+    mechanism: "Bomba de efluxo de tetraciclina"

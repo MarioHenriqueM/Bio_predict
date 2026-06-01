@@ -12,12 +12,25 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 
-# Artefatos de modelo (binários derivados; reproduzíveis pelo código de treino)
+# Artefatos de modelo: binários derivados (reproduzíveis pelo treino) ficam de
+# fora; metadados em JSON (texto, leves) são versionados para inspeção do modelo.
 *.pkl
-/models/
+/models/*
+!/models/*.json
 
 # Dados volumosos baixados (Fases 3-4)
 data/genomes/
 
+# Ferramentas portable (Fase 6 — BLAST+ extraído localmente)
+tools/
+ncbi-blast-*/
+
 # Logs de runtime
 logs/
+
+#assuntos variados
+docs/*
+explica.md
+onde_parou.md
+.paul/*
+.claude

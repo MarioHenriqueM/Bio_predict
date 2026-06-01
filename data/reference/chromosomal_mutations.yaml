@@ -1,0 +1,176 @@
+# Mutações cromossômicas catalogadas — Estágio 3c (Fase 7).
+#
+# Substituições pontuais bem estabelecidas em gyrA e parC que conferem
+# resistência a fluoroquinolonas (Ciprofloxacino). Curadoria manual a
+# partir de literatura primária; fontes citadas em docs/SOURCES.md.
+#
+# Convenção:
+#   mutations:
+#     "<Espécie binomial exato igual ao Estágio 1>":
+#       <gene>:
+#         <NotaçãoChange>:
+#           codon_position: <int 1-based>
+#           ref_aa: <1 letra>
+#           mut_aa: <1 letra>
+#           affects: [<antibiótico>, ...]
+#           source: <citação curta>
+#
+# Apenas Ciprofloxacino está no catálogo do projeto (antibiotics.yaml).
+# Mutações que afetam também Levofloxacino/Moxifloxacino não declaram
+# esses antibióticos aqui — fora do escopo.
+
+mutations:
+  "Escherichia coli":
+    gyrA:
+      S83L:
+        codon_position: 83
+        ref_aa: "S"
+        mut_aa: "L"
+        affects: ["Ciprofloxacino"]
+        source: "Hopkins et al. 2005 (PMID 16223944); QRDR clássica."
+      S83A:
+        codon_position: 83
+        ref_aa: "S"
+        mut_aa: "A"
+        affects: ["Ciprofloxacino"]
+        source: "Komp Lindgren et al. 2003 (PMID 14506034)."
+      D87N:
+        codon_position: 87
+        ref_aa: "D"
+        mut_aa: "N"
+        affects: ["Ciprofloxacino"]
+        source: "Hopkins et al. 2005."
+      D87G:
+        codon_position: 87
+        ref_aa: "D"
+        mut_aa: "G"
+        affects: ["Ciprofloxacino"]
+        source: "Hopkins et al. 2005."
+    parC:
+      S80I:
+        codon_position: 80
+        ref_aa: "S"
+        mut_aa: "I"
+        affects: ["Ciprofloxacino"]
+        source: "Vila et al. 1996 (PMID 8851606)."
+      E84V:
+        codon_position: 84
+        ref_aa: "E"
+        mut_aa: "V"
+        affects: ["Ciprofloxacino"]
+        source: "Vila et al. 1996."
+
+  "Klebsiella pneumoniae":
+    gyrA:
+      S83Y:
+        codon_position: 83
+        ref_aa: "S"
+        mut_aa: "Y"
+        affects: ["Ciprofloxacino"]
+        source: "Deguchi et al. 1997 (PMID 9234866)."
+      S83F:
+        codon_position: 83
+        ref_aa: "S"
+        mut_aa: "F"
+        affects: ["Ciprofloxacino"]
+        source: "Fu et al. 2013 (PMID 23983138)."
+      D87N:
+        codon_position: 87
+        ref_aa: "D"
+        mut_aa: "N"
+        affects: ["Ciprofloxacino"]
+        source: "Deguchi et al. 1997."
+    parC:
+      S80I:
+        codon_position: 80
+        ref_aa: "S"
+        mut_aa: "I"
+        affects: ["Ciprofloxacino"]
+        source: "Deguchi et al. 1997."
+      E84K:
+        codon_position: 84
+        ref_aa: "E"
+        mut_aa: "K"
+        affects: ["Ciprofloxacino"]
+        source: "Fu et al. 2013."
+
+  "Pseudomonas aeruginosa":
+    gyrA:
+      T83I:
+        codon_position: 83
+        ref_aa: "T"
+        mut_aa: "I"
+        affects: ["Ciprofloxacino"]
+        source: "Akasaka et al. 2001 (PMID 11502528)."
+      D87N:
+        codon_position: 87
+        ref_aa: "D"
+        mut_aa: "N"
+        affects: ["Ciprofloxacino"]
+        source: "Akasaka et al. 2001."
+    parC:
+      S87L:
+        codon_position: 87
+        ref_aa: "S"
+        mut_aa: "L"
+        affects: ["Ciprofloxacino"]
+        source: "Akasaka et al. 2001."
+
+  "Acinetobacter baumannii":
+    gyrA:
+      S81L:
+        codon_position: 81
+        ref_aa: "S"
+        mut_aa: "L"
+        affects: ["Ciprofloxacino"]
+        source: "Vila et al. 1995 (PMID 7793876); posição 81 em A. baumannii (≠ 83 em E. coli)."
+    parC:
+      S84L:
+        codon_position: 84
+        ref_aa: "S"
+        mut_aa: "L"
+        affects: ["Ciprofloxacino"]
+        source: "Vila et al. 1995."
+
+  "Salmonella enterica":
+    gyrA:
+      S83Y:
+        codon_position: 83
+        ref_aa: "S"
+        mut_aa: "Y"
+        affects: ["Ciprofloxacino"]
+        source: "Giraud et al. 2006 (PMID 16940073)."
+      D87N:
+        codon_position: 87
+        ref_aa: "D"
+        mut_aa: "N"
+        affects: ["Ciprofloxacino"]
+        source: "Giraud et al. 2006."
+
+  "Staphylococcus aureus":
+    gyrA:
+      S84L:
+        codon_position: 84
+        ref_aa: "S"
+        mut_aa: "L"
+        affects: ["Ciprofloxacino"]
+        source: "Sreedharan et al. 1990 (PMID 2174018); QRDR de S. aureus."
+      E88K:
+        codon_position: 88
+        ref_aa: "E"
+        mut_aa: "K"
+        affects: ["Ciprofloxacino"]
+        source: "Schmitz et al. 1998 (PMID 9551251)."
+    parC:
+      S80F:
+        codon_position: 80
+        ref_aa: "S"
+        mut_aa: "F"
+        affects: ["Ciprofloxacino"]
+        source: "Ferrero et al. 1995 (PMID 7726521)."
+      E84K:
+        codon_position: 84
+        ref_aa: "E"
+        mut_aa: "K"
+        affects: ["Ciprofloxacino"]
+        source: "Ferrero et al. 1995."

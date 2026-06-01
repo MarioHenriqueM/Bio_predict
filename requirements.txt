@@ -1,14 +1,31 @@
-# Processamento de Dados e Bioinformática
-biopython>=1.80
-pandas>=2.0.0
-numpy>=1.24.0
+# BioPredict AI — dependências de RUNTIME (CLI, API, Streamlit).
+# Para dependências de desenvolvimento e teste, ver `requirements-dev.txt`.
+#
+# Versões PINADAS (==) para builds reprodutíveis. O núcleo ML/dados
+# (numpy, pandas, scikit-learn, joblib, biopython, pyyaml) e a API
+# (fastapi, uvicorn, python-multipart) ficam nas versões VALIDADAS pelos
+# 140 testes do host.
+#
+# Exceção — streamlit: o host tem 1.31.0, mas essa versão declara
+# `numpy<2` enquanto o host roda numpy 2.4.6 (combinação instalada
+# incrementalmente, que um resolvedor limpo do pip recusa). Fixado em
+# 1.58.0 — compatível com numpy 2.x e validado por smoke (compose
+# healthy). Streamlit é camada de UI, fora da cobertura dos testes.
 
-# Inteligência Artificial e Precisão
-scikit-learn>=1.3.0
-scipy>=1.11.0
+# Bioinformática e dados
+biopython==1.87
+pandas==2.3.3
+numpy==2.4.6
 
-# API e Interface
-fastapi>=0.100.0
-uvicorn>=0.23.0
-streamlit==1.31.0
-shap>=0.45
+# Machine learning (treino dos estágios 1 e 3 — Fases 3 e 4)
+scikit-learn==1.8.0
+joblib==1.5.3
+
+# Configuração e dados de referência
+pyyaml==6.0.3
+
+# Interfaces — API e UI (Fase 2)
+fastapi==0.136.1
+uvicorn==0.47.0
+python-multipart==0.0.29
+streamlit==1.58.0

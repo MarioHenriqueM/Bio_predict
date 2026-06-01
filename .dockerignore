@@ -1,0 +1,50 @@
+# Build context — exclui o que não precisa entrar na imagem.
+
+# Ambientes virtuais
+.venv/
+venv/
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Estado PAUL / planos / documentação (não usada em runtime)
+.paul/
+docs/
+
+# Testes (rodam fora do container; opcional montar via volume)
+tests/
+
+# Código legado
+legacy/
+
+# Ferramentas portable (BLAST+ via apt no Dockerfile)
+ncbi-blast-*/
+tools/
+
+# Dados volumosos só usados para treino
+data/genomes/
+
+# Caches Python e linters
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Logs e temporários
+logs/
+*.log
+*.tmp
+
+# Markdown e configs de IDE (não precisa runtime)
+README.md
+*.md
+.idea/
+.vscode/
+
+# Análise / notebooks
+*.ipynb

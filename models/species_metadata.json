@@ -1,0 +1,20 @@
+{
+  "k": 6,
+  "classes": [
+    "Acinetobacter baumannii",
+    "Escherichia coli",
+    "Klebsiella pneumoniae",
+    "Pseudomonas aeruginosa",
+    "Salmonella enterica",
+    "Staphylococcus aureus"
+  ],
+  "model": "logreg",
+  "rejection_threshold": 0.97,
+  "holdout_accuracy": 1.0,
+  "cv_accuracy": {
+    "logreg": 1.0,
+    "rf": 1.0
+  },
+  "n_genomes": 90,
+  "n_features": 2080
+}

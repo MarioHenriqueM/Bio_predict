@@ -1,0 +1,24 @@
+# Lista canônica de antibióticos cobertos pelo Estágio 3.
+#
+# Priorizados antibióticos cuja resistência é majoritariamente mediada por
+# GENE ADQUIRIDO (detectável por presença de gene). Ciprofloxacino tem a
+# ressalva de também sofrer resistência por mutação cromossômica — esse
+# mecanismo está fora do escopo do Estágio 3 (ver disclaimer).
+
+antibiotics:
+  - name: "Ampicilina"
+    class: "Beta-lactâmico (penicilina)"
+  - name: "Amoxicilina-clavulanato"
+    class: "Beta-lactâmico + inibidor de beta-lactamase"
+  - name: "Ceftriaxona"
+    class: "Cefalosporina de 3a geração"
+  - name: "Meropenem"
+    class: "Carbapenêmico"
+  - name: "Gentamicina"
+    class: "Aminoglicosídeo"
+  - name: "Ciprofloxacino"
+    class: "Fluoroquinolona"
+  - name: "Sulfametoxazol-trimetoprim"
+    class: "Sulfonamida + diaminopirimidina"
+  - name: "Tetraciclina"
+    class: "Tetraciclina"

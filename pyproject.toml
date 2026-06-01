@@ -1,0 +1,47 @@
+[project]
+name = "biopredict"
+version = "0.2.0"
+description = "Pipeline genômico de predição de resistência antimicrobiana a partir de FASTA"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+# ---------------------------------------------------------------------------
+# ruff — lint + format (substitui black/flake8/isort/pyupgrade)
+# Config conservadora: regras consagradas, sem reescrever estilo do projeto.
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+extend-exclude = [
+    "legacy",
+    "ncbi-blast-2.17.0+",
+    "tools",
+    ".venv",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear (catches comuns de Python)
+]
+ignore = [
+    "E501",  # line too long — `ruff format` cuida do que for cuidável
+    "B008",  # function call in default argument — comum em FastAPI/Click
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "B011",   # assert False — ok em testes
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = false

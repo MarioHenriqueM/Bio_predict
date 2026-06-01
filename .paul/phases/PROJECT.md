@@ -2,76 +2,66 @@
 
 ## Identificação
 
-- **Nome:** BioPredict AI / BioPredict-Py
-- **Tipo:** Sistema de predição com IA (classificação binária supervisionada)
-- **Domínio:** Bioquímica computacional / microbiologia
-- **Stack principal:** Python 3, scikit-learn, FastAPI (planejado), Streamlit, SHAP
+- **Nome:** BioPredict AI
+- **Tipo:** Pipeline de bioinformática + ML para predição de resistência
+  antimicrobiana.
+- **Domínio:** Genômica microbiana / resistência a antibióticos (AMR).
+- **Stack:** Python 3.12, biopython, scikit-learn, pyyaml, FastAPI, Streamlit.
 
 ## Objetivo
 
-Prever a **probabilidade de resistência a antibióticos** de uma cepa
-bacteriana a partir de características morfológicas e bioquímicas
-(tipo de Gram, formato, temperatura ótima, pH ótimo, conteúdo GC),
-**com explicabilidade local** (justificativa por instância).
+Ser um **auxiliador confiável para biólogos**: a partir do genoma de uma cepa
+bacteriana (FASTA), prever se ela resiste ou não a antibióticos específicos,
+com a evidência exposta para o biólogo julgar.
 
-A predição é complementada por **análises bioquímicas tradicionais**
-(estabilidade do DNA via GC%, fase de crescimento por temperatura,
-tempo de geração) pra fornecer um perfil clínico completo.
+Pipeline de 3 estágios:
+1. **Espécie** — identificação por assinatura de k-mers.
+2. **Morfologia + Gram** — lookup determinístico a partir da espécie.
+3. **Resistência** — detecção de genes AMR adquiridos + predição de
+   resistência por antibiótico (painel multi-antibiótico).
 
 ## Por que existe
 
-- **Triagem rápida** de cepas com perfil suspeito antes de antibiograma
-  completo (caro e demorado).
-- **Educação / pesquisa** em bioquímica computacional: o sistema
-  documenta as análises e mostra **por quê** a IA tomou cada decisão
-  (XAI via SHAP).
-- **Demonstração técnica** de ML aplicado a microbiologia com pipeline
-  reproduzível.
+Determinar resistência por antibiograma de bancada é confiável, porém custoso
+e lento. Este projeto explora a predição genômica in silico como ferramenta
+de apoio — o genoma carrega o sinal causal da resistência (genes AMR), o que
+sustenta uma predição confiável.
+
+Reformulado em 2026-05-22: a versão anterior usava features tabulares
+(temp/pH/GC) com dataset sintético circular — cientificamente inválida.
+Histórico em `legacy/`.
 
 ## Escopo
 
-### Dentro do escopo
+### Dentro
 
-- Classificação binária: **resistente / sensível**.
-- Features bioquímicas: gram, shape, temperatura, pH, GC%.
-- Análises bioquímicas determinísticas (estabilidade DNA, fase de
-  crescimento, tempo de geração).
-- Explicabilidade via SHAP local + feature importance global.
-- Interface CLI (`main.py`), interface Streamlit (`app.py`).
-- API REST (FastAPI) — skeleton existe, implementação pendente.
+- Entrada: FASTA de nucleotídeos (genoma montado).
+- Identificação de espécie num conjunto fechado (6 espécies ESKAPE-relevantes).
+- Morfologia (Coco/Bacilo/Cocobacilo/Espirilo/Víbrio) e Gram.
+- Detecção de genes AMR **adquiridos** por containment de k-mer.
+- Predição de resistência por antibiótico (painel; um modelo binário por
+  antibiótico).
+- Interfaces: CLI, API REST (FastAPI), UI (Streamlit).
+- Saída transparente: cada veredito acompanhado da evidência.
 
-### Fora do escopo (por ora)
+### Fora
 
-- Predição multi-classe (resistência por antibiótico específico).
-- Identificação de espécie a partir de sequência genética.
-- Integração com banco de dados clínicos reais (CLSI, EUCAST, etc.).
-- Deploy em produção / hardening / autenticação.
-- Multi-tenancy ou usuários.
+- Resistência por **mutação cromossômica** (gyrA/parC/rpoB) — só genes
+  adquiridos.
+- Detecção em nível de **alelo** — só nível de família de gene.
+- Validação clínica; uso em decisão de tratamento de paciente.
+- Espécies fora do conjunto fechado (reportadas como "desconhecida").
 
-## Usuários-alvo
+## Usuário-alvo
 
-- Pesquisadores / estudantes de microbiologia explorando o pipeline.
-- Desenvolvedor (autor) iterando sobre o modelo e infra.
-- ❌ **Definir se haverá usuário externo** (clínico, ensino formal,
-  paper) — afeta requisitos de validação científica.
-
-## Restrições
-
-- Modelo **não é validado clinicamente**. Predições têm caráter
-  exploratório/educacional. Qualquer uso clínico real exigiria:
-  validação com dataset real, aprovação ética, revisão por
-  especialista. Tornar isso explícito em qualquer interface pública.
-- Dataset atual em `data/training_data.csv` é sintético/derivado
-  (verificar origem). ❌ **Documentar proveniência dos dados de treino.**
+Biólogos e pesquisadores em microbiologia. Ferramenta de **apoio in silico**,
+não substituta do antibiograma de bancada.
 
 ## Critério de sucesso
 
-Sistema considerado "pronto" quando:
-
-- Pipeline ML reproduzível (train → predict) sem erros.
-- Acurácia ≥ ❌ **definir threshold** em hold-out test.
-- XAI funcionando local (SHAP por instância, não só global).
-- API REST funcional pra integração externa.
-- Documentação suficiente pra reproduzir o experimento.
-- Testes cobrindo as camadas críticas (model loading, prediction,
-  validation de entrada).
+- Pipeline reproduzível FASTA -> resultado, sem erro.
+- Estágio 2 100% funcional; estágios 1 e 3 com modelos reais e validação
+  honesta (hold-out de cepas não vistas, baselines, métricas além de acurácia).
+- `pytest` verde.
+- Disclaimers em todas as interfaces.
+- `docs/` com proveniência dos dados.
